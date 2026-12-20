@@ -54,6 +54,7 @@ function getAllSeasonPrizes() {
  * @return {Object} Response with status
  */
 function createPrize(rank, description) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     Logger.log('[createPrize] Rank: ' + rank + ' | Description: ' + description);
 
@@ -97,6 +98,7 @@ function createPrize(rank, description) {
  * @return {Object} Response with status
  */
 function updatePrize(rowIndex, rank, description) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     Logger.log('[updatePrize] Row: ' + rowIndex + ' | Rank: ' + rank + ' | Description: ' + description);
 
@@ -144,6 +146,7 @@ function updatePrize(rowIndex, rank, description) {
  * @return {Object} Response with status
  */
 function deletePrize(rowIndex) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     Logger.log('[deletePrize] Deleting row: ' + rowIndex);
 

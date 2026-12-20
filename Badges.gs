@@ -56,6 +56,7 @@ function getBadgeData() {
  * @param {string} email - Student email
  */
 function calculateBadges(email, skipSeasonEndBadges = false) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     const studentSheet = ss.getSheetByName('Student_Profiles');
@@ -597,6 +598,7 @@ function calculateBadges(email, skipSeasonEndBadges = false) {
  * Can be run from the Admin menu: "6. Award Retroactive Badges (Run Once)"
  */
 function awardRetroactiveBadges() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     // Clear cache to ensure fresh data at start
     CacheService.getScriptCache().remove('student_profiles_data');
@@ -642,6 +644,7 @@ function awardRetroactiveBadges() {
  * Can be run from the Admin menu: "7. End Season & Award Final Badges"
  */
 function processSeasonEndBadges() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     // Use cached student data (reduces Sheets API calls)
     const studentData = getStudentProfilesData();
@@ -894,6 +897,7 @@ function badgeNameToSnakeCase(badgeName) {
  * @return {Object} Response with Drive URL and Firebase URL
  */
 function uploadBadgeImage(badgeName, base64Image, mimeType) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     // Get or create Assets_Badges folder
     let parentFolder;
@@ -989,6 +993,7 @@ function _handleImageUrl(firebaseImageUrl, existingImageUrl) {
  * @return {Object} Response with status
  */
 function createBadge(badgeData) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     Logger.log('[createBadge] Received badgeData: ' + JSON.stringify(badgeData));
 
@@ -1070,6 +1075,7 @@ function createBadge(badgeData) {
  * @return {Object} Response with status
  */
 function updateBadge(badgeId, badgeData) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     Logger.log('[updateBadge] Received badgeId: ' + badgeId + ' | badgeData: ' + JSON.stringify(badgeData));
 
@@ -1172,6 +1178,7 @@ function updateBadge(badgeId, badgeData) {
  * @return {Object} Response with status
  */
 function deleteBadge(badgeId) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     // Use cached badge data to verify badge exists (reduces Sheets API calls)
     const badgeMap = getBadgeMapCache();
@@ -1228,6 +1235,7 @@ function deleteBadge(badgeId) {
  * @return {Object} Response with file data
  */
 function downloadBadgeForDeploy(badgeId) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     // Use cached badge data to get badge name (reduces Sheets API calls)
     const badgeMap = getBadgeMapCache();

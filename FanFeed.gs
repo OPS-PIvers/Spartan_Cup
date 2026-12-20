@@ -224,6 +224,7 @@ function calculateStreakBonus(email) {
  * Future: Category-specific bonuses, achievement multipliers, etc.
  */
 function calculateComplexBonuses() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   // Implemented: Streak bonuses via calculateStreakBonus()
   // Future: Category-specific bonuses, achievement multipliers, etc.
 }
