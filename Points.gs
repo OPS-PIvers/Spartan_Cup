@@ -5,6 +5,7 @@
 // Functions for managing the points configuration system
 
 function initializeConfigPoints() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     const pointsSheet = ss.getSheetByName('Config_Points');
@@ -79,6 +80,7 @@ function getPointsConfig() {
  * Creates a simple UI to update points values.
  */
 function openPointsConfigDialog() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     const config = getPointsConfig();
 

@@ -21,6 +21,7 @@
  * Can be run from the Admin menu.
  */
 function recalculateAllStudentPoints() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     const activeSeason = getActiveSeason();

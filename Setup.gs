@@ -43,6 +43,7 @@ function onOpen() {
 }
 
 function setDataValidation() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName('Config_Badges');
   if (!sheet) {
     SpreadsheetApp.getUi().alert('Sheet "Config_Badges" not found.');
@@ -72,6 +73,7 @@ function setDataValidation() {
  * Main setup function: Creates Spreadsheet, Folders, and all HTML files.
  */
 function firstTimeSetup() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   setupSpreadsheet();
   setupDriveFolders();
   createHtmlFiles();
@@ -83,6 +85,7 @@ function firstTimeSetup() {
  * Should only be run once. Checks for existing triggers to prevent duplicates.
  */
 function installActiveEventsTrigger() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     // Check if trigger already exists
     const triggers = ScriptApp.getProjectTriggers();
@@ -110,6 +113,7 @@ function installActiveEventsTrigger() {
  * Creates all necessary Google Drive folders.
  */
 function setupDriveFolders() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     let parentFolder;
     const parentFolders = DriveApp.getFoldersByName('The Spartan Cup');
@@ -148,6 +152,7 @@ function setupDriveFolders() {
  * - If sheet doesn't exist: creates it with all required headers
  */
 function setupSpreadsheet() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   ss.setName('[The Spartan Cup] - MASTER');
 
@@ -302,6 +307,7 @@ function setupSpreadsheet() {
 }
 
 function setupBadgeDropdowns() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   const badgesSheet = ss.getSheetByName('Config_Badges');
 
@@ -320,6 +326,7 @@ function setupBadgeDropdowns() {
  * Safe to run multiple times - clears old test data first.
  */
 function generateSampleSubmissions() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
 
   try {
@@ -490,6 +497,7 @@ function generateSampleSubmissions() {
  * This creates a tiered badge system based on points and event attendance.
  */
 function populateSampleBadges() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     const badgesSheet = ss.getSheetByName('Config_Badges');
@@ -543,6 +551,7 @@ function populateSampleBadges() {
 }
 
 function createHtmlFiles() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   const files = {
     'Index.html': `<!DOCTYPE html>
 <html>

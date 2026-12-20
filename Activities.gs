@@ -47,6 +47,7 @@ function getActiveSeason() {
  * @return {Object} Status object with success/error message
  */
 function setActiveSeason(season) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     const seasonSheet = ss.getSheetByName('Config_Active_Season');
@@ -77,6 +78,7 @@ function setActiveSeason(season) {
  * @return {Object} Status object with success/error message
  */
 function startNewSeason(newSeason) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   const adminEmail = Session.getActiveUser().getEmail();
   if (!getAdminEmails().includes(adminEmail.toLowerCase())) {
     return { status: 'error', message: 'Access denied. You are not an admin.' };
@@ -127,6 +129,7 @@ function startNewSeason(newSeason) {
  * Prompts for the new season name, shows a confirmation dialog, then calls startNewSeason().
  */
 function startNewSeasonDialog() {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   const ui = SpreadsheetApp.getUi();
   const currentSeason = getActiveSeason();
 
@@ -240,6 +243,7 @@ function getActivitiesWithSeasonStatus(season) {
  * @return {Object} Status object with success/error message
  */
 function updateActivitySeasonAssignments(season, activityCodes) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     // Use cached activities data to find rows (reduces Sheets API calls)
     const activitiesData = getActivitiesData();
@@ -290,6 +294,7 @@ function updateActivitySeasonAssignments(season, activityCodes) {
  * @return {Object} Status object with activityCode
  */
 function createNewActivity(activityCode, activityName, locationName, eventLat, eventLon, season) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     // Use cached activities data to check for duplicates (reduces Sheets API calls)
     const activitiesData = getActivitiesData();

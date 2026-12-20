@@ -63,6 +63,18 @@ function getUserIsAdmin() {
 }
 
 /**
+ * Standard response for a non-admin calling an admin-only function.
+ *
+ * Every top-level function in this project can be called from the browser
+ * console with google.script.run, so hiding a button is not protection:
+ * each admin-only function must check getUserIsAdmin() itself and return this.
+ * @return {Object} { status: 'error', message }
+ */
+function adminAccessDenied_() {
+  return { status: 'error', message: 'Access denied. Admin access required.' };
+}
+
+/**
  * Checks if the current user is new (not in Student_Profiles sheet).
  * Used to determine if user should see welcome screen.
  * @return {boolean} True if user is new, false if returning user

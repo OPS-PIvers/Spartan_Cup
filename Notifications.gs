@@ -19,6 +19,7 @@
  * @param {string} message - Notification message
  */
 function sendNotification(studentEmail, type, message) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     const userProperties = PropertiesService.getUserProperties();
     const notificationsKey = 'notifications_' + studentEmail;

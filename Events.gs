@@ -613,6 +613,7 @@ function getEventsList(category) {
  * @return {Object} {status, message}
  */
 function addEvent(eventData) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     const sheet = ss.getSheetByName('Events');
@@ -693,6 +694,7 @@ function addEvent(eventData) {
  * @return {Object} {status, message}
  */
 function updateEvent(eventId, eventData) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     // Use cached events data to find row (reduces Sheets API calls)
     const data = getEventsData();
@@ -770,6 +772,7 @@ function updateEvent(eventId, eventData) {
  * @return {Object} {status, message}
  */
 function deleteEvent(eventId) {
+  if (!getUserIsAdmin()) return adminAccessDenied_();
   try {
     // Use cached events data to find row (reduces Sheets API calls)
     const data = getEventsData();
