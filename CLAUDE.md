@@ -94,6 +94,10 @@ Spartan_Cup/
 
 ## Common Commands
 
+### Deploying the Apps Script web app
+
+Merging to `main` deploys automatically: `.github/workflows/deploy.yml` syntax-checks the server files, runs `clasp push --force`, then `clasp deploy -i AKfycbzox9ZqfP5FWJrJUpBnpUdBT8PPnDl-NroRfCUbjpPnTpllVpZS__y3pKNV13j4CX_j` (the deployment the Firebase wrapper opens). It needs the `CLASPRC_JSON` repo secret (the contents of `~/.clasprc.json`). Bump `APP_VERSION` in `Config.gs` in the PR. Don't run `clasp push`/`clasp deploy` by hand after a merge; the workflow can also be run from the Actions tab. Firebase Hosting is still deployed separately.
+
 ### Initial Setup (One-Time)
 
 In Google Sheets where the script is bound, click the **"🏆 Spartan Cup Admin"** menu and select **"1. Run First-Time Setup"**. This creates all spreadsheet tabs, Drive folders, and dynamically generates all HTML page files.

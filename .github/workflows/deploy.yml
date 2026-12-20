@@ -1,0 +1,82 @@
+name: Deploy to Apps Script
+
+# Pushes the repo to the Spartan Cup Apps Script project and redeploys the
+# existing web-app deployment (the one the Firebase wrapper opens) whenever
+# deployable source lands on main. Also runnable from the Actions tab.
+#
+# REQUIRED SETUP (one time):
+#   Add a repository secret named CLASPRC_JSON containing the FULL contents of
+#   your local ~/.clasprc.json (created by `clasp login`).
+#   Settings → Secrets and variables → Actions → New repository secret.
+#
+# Remember to bump APP_VERSION in Config.gs in the PR; it busts client caches.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.js'
+      - '**.gs'
+      - '**.html'
+      - 'appsscript.json'
+      - '.clasp.json'
+      - '.claspignore'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch: {}
+
+concurrency:
+  group: clasp-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '20'
+
+      - name: Syntax-check server files
+        # No test suite here yet; at least never push a file that won't parse.
+        run: |
+          mkdir -p /tmp/chk
+          for f in *.gs *.js; do
+            [ -e "$f" ] || continue
+            cp "$f" "/tmp/chk/$f.js"
+            node --check "/tmp/chk/$f.js"
+          done
+
+      - name: Install clasp
+        # Matches the clasp 3.x that wrote the CLASPRC_JSON secret.
+        run: npm install -g @google/clasp@3.3
+
+      - name: Authenticate clasp
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ]; then
+            echo "::error::Missing CLASPRC_JSON secret. Add your ~/.clasprc.json contents as a repo secret named CLASPRC_JSON (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          node -e '
+            const fs = require("fs");
+            const s = process.env.CLASPRC_JSON.replace(/^\uFEFF/, "");
+            try { JSON.parse(s); } catch (e) {
+              console.error("::error::CLASPRC_JSON is not valid JSON after BOM strip: " + e.message);
+              process.exit(1);
+            }
+            fs.writeFileSync(`${process.env.HOME}/.clasprc.json`, s);
+          '
+
+      - name: Push source to Apps Script
+        run: clasp push --force
+
+      - name: Redeploy web app
+        run: clasp deploy -i AKfycbzox9ZqfP5FWJrJUpBnpUdBT8PPnDl-NroRfCUbjpPnTpllVpZS__y3pKNV13j4CX_j --description "CI deploy ${{ github.sha }}"
