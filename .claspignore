@@ -35,6 +35,7 @@ scripts/**
 .claude/**
 .firebase/**
 .git/**
+.github/**
 .gitignore
 .gemini/**
 
